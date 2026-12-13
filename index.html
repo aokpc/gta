@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA114514</title>
+</head>
+
+<body>
+    <h1>🎉おめでとうございます🎉</h1>
+    おめでとうございます。あなたは苦難の道筋の果てに、自由で開かれたインターネットを手に入れました。
+    下の入力欄にリンクを入れて、どこへでも行くことができます。あなたを阻むものはもう何もありません。
+    <input type="url" id="url" style="width:100%" placeholder="https://www.example.com/" />
+    <button type="button" onclick="gt()">GoToAnywhere!!</button>
+    <select id="history" style="width:100%" oninput="gth()">
+        <option>ここに履歴が表示されます</option>
+    </select>
+    <button type="button" onclick="rmh()">履歴を削除</button>
+    <script>
+        let hist = JSON.parse(localStorage.getItem("history") || "[]").sort((a, b) => a.time - b.time);
+        const select = document.getElementById("history")
+        hist.forEach(e => {
+            const opt = document.createElement("option")
+            opt.textContent = e.url
+            select.appendChild(opt)
+        });
+        function gt() {
+            const url = document.getElementById("url").value
+            const past = hist.find((e) => e.url === url)
+            if (past) {
+                past.time = Date.now()
+            } else {
+                hist.push({ time: Date.now(), url })
+            }
+            localStorage.setItem("history", JSON.stringify(hist));
+            location.href = url;
+        }
+        function gth() {
+            const url = document.getElementById("history").value
+            const past = hist.find((e) => e.url === url)
+            if (past) {
+                past.time = Date.now()
+            } else {
+                hist.push({ time: Date.now(), url })
+            }
+            localStorage.setItem("history", JSON.stringify(hist));
+            location.href = url;
+        }
+        function rmh() {
+            hist = [];
+            localStorage.setItem("history", JSON.stringify(hist));
+            location.reload();
+        }
+    </script>
+</body>
+
+</html>
